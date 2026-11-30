@@ -1,18 +1,35 @@
 # Shopify CSV Preflight
 
-A local-first prototype for reviewing Shopify-style product CSVs before import.
+**A local-first second check for Shopify-style product CSVs.** Find a small set of common catalogue-data problems before attempting an import, without connecting a store or uploading the file to a server.
 
-## Browser demo
+> Experimental prototype. It is not an official Shopify validator and does not guarantee that Shopify will accept a file.
 
-Open [index.html](index.html) in a modern browser, then choose or drop a CSV file. The browser demo processes the file locally; it does not upload it to a server.
+## Try it in under two minutes
 
-## Try it and give feedback
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+3. Choose `examples/sample_products.csv` to see the checker in action, or select a synthetic/redacted CSV of your own.
+4. Review the row-level findings. Optionally download a padded CSV copy or JSON findings report.
 
-- [Open the browser demo source](index.html)
-- [Use the sample CSV](examples/sample_products.csv)
-- [Leave feedback or report a bug](https://github.com/shreaaya/shopify-csv-preflight/issues/1)
+No installation, account, Shopify login, API key, or server is required for the browser demo.
 
-Please test with synthetic or redacted data only. This prototype is not an official Shopify validator and does not guarantee that a CSV will import successfully.
+## What it checks today
+
+| Check | What it reports |
+| --- | --- |
+| Key columns | Missing `Handle` or `Title` columns |
+| Required values | Blank handles and titles |
+| Variant identifiers | Repeated non-empty variant SKUs |
+| Row structure | Rows with a different number of fields from the header |
+| CSV parsing | Empty files and unclosed quoted fields |
+
+Repeated `Handle` values are allowed because product variants commonly share a handle.
+
+## Why local-first?
+
+The browser demo reads the selected file in your browser tab. It does not upload the CSV, connect to your Shopify store, or ask for credentials. That makes it suitable for trying with synthetic or non-sensitive data without granting store access.
+
+The Python CLI also reads and writes files locally.
 
 ## Python command-line tool
 
@@ -24,42 +41,33 @@ python shopify_preflight.py examples/sample_products.csv --output cleaned-copy.c
 
 The command prints a summary. It returns exit code `1` when required-field errors are found, `0` when no errors are found, and `2` when the input cannot be read.
 
+## Exports
+
+- **Padded CSV copy:** retains the original headers and preserves extra row values under generated `Extra Column N` headers. It does not claim to repair every import problem.
+- **JSON findings report:** records the detected issues and their row/field locations.
+
+Always keep your original file and review any exported copy before using it.
+
+## Give feedback
+
+If you work with ecommerce catalogues, feedback on false positives, missed issues, and the checks that would save you time is especially useful.
+
+- [Open the early-tester feedback thread](https://github.com/shreaaya/shopify-csv-preflight/issues/1)
+- [Read the pilot scope and safe-use boundaries](PILOT_SCOPE.md)
+- [Read the market-validation notes](MARKET_VALIDATION.md)
+
+Please use the included sample or synthetic/redacted data only. Do not post customer records, confidential supplier files, passwords, API keys, or payment details in a public issue.
+
 ## Run tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Current checks
+## Current limitations
 
-- Missing `Handle` or `Title` columns
-- Blank handles and titles
-- Duplicate variant SKUs
-- Rows with a different number of fields from the header
-- Empty files and malformed quoted CSV fields
+This is a narrow early prototype, not a complete implementation of Shopify's CSV specification. It does not check every required field, validate product options or image URLs, verify prices or inventory rules, guarantee importer compatibility, or modify a live store. A clean report means only that these current checks did not find an issue.
 
-Repeated `Handle` values are allowed because Shopify product CSVs commonly use the same handle across multiple variant rows.
+## Project status
 
-## Exports
-
-- A padded CSV copy. Original headers are retained, and extra row values are preserved under generated `Extra Column N` headers.
-- A JSON findings report.
-
-## Privacy
-
-The browser demo does not upload files. The CLI reads and writes local files. Use sample or non-sensitive data when testing.
-
-## Limitations
-
-This is an early prototype, not an official Shopify validator. It does not implement every Shopify CSV/import rule, guarantee importer compatibility, or modify a live store. Review all findings and exported data before use.
-
-
-## Project notes
-
-- [Pilot scope and safe-use boundaries](PILOT_SCOPE.md)
-- [Market validation notes](MARKET_VALIDATION.md)
-- [Merchant feedback request draft](OUTREACH_DRAFT.md)
-
-## Status
-
-Experimental prototype. Checks are limited to the list above; comprehensive Shopify compatibility and willingness to pay have not been validated.
+The prototype and its current checks are experimental. The problem, repeat usage, and willingness to pay have not been validated. The next priority is learning which catalogue QA problems actually cost merchants or agencies time before expanding the feature set.
