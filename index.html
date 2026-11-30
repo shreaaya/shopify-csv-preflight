@@ -36,9 +36,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
   <div class="stat"><span class="eyebrow">STATUS</span><strong id="status">—</strong></div>
  </div>
  <section class="panel"><h2>Findings</h2><div id="findings"></div>
- <div class="actions"><button id="csv" disabled>Download normalised CSV</button><button id="json" class="secondary" disabled>Download JSON report</button></div></section>
+ <div class="actions"><button id="csv" disabled>Download padded CSV copy</button><button id="json" class="secondary" disabled>Download JSON report</button></div></section>
 </section>
-<section class="panel"><h2>What it checks</h2><p>Required Handle/Title columns, blank handles/titles, duplicate handles/SKUs, and inconsistent row widths. This is an early prototype, not an official Shopify validator or an import guarantee.</p></section>
+<section class="panel"><h2>What it checks</h2><p>Required Handle/Title columns, blank handles/titles, duplicate variant SKUs, and inconsistent row widths. This is an early prototype, not an official Shopify validator or an import guarantee.</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);let parsed=null,issues=[];
@@ -84,6 +84,6 @@ $("file").addEventListener("change",e=>{const f=e.target.files[0];if(f)f.text().
 const drop=$("drop");["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.background="#edf5ee"}));["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.background=""}));
 drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(t=>show(f,t))});
 function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-$("csv").onclick=()=>download("shopify-preflight-normalised.csv",csvText(parsed.out),"text/csv;charset=utf-8");
+$("csv").onclick=()=>download("shopify-preflight-padded.csv",csvText(parsed.out),"text/csv;charset=utf-8");
 $("json").onclick=()=>download("shopify-preflight-report.json",JSON.stringify({generatedAt:new Date().toISOString(),prototype:"Shopify CSV Preflight",issueCount:issues.length,issues},null,2),"application/json");
 </script></body></html>
