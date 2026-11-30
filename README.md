@@ -45,6 +45,13 @@ The browser demo does not upload files. The CLI reads and writes local files. Us
 
 This is an early prototype, not an official Shopify validator. It does not implement every Shopify CSV/import rule, guarantee importer compatibility, or modify a live store. Review all findings and exported data before use.
 
+
+## Project notes
+
+- [Pilot scope and safe-use boundaries](PILOT_SCOPE.md)
+- [Market validation notes](MARKET_VALIDATION.md)
+- [Merchant feedback request draft](OUTREACH_DRAFT.md)
+
 ## Status
 
 Experimental prototype. Checks are limited to the list above; comprehensive Shopify compatibility and willingness to pay have not been validated.
