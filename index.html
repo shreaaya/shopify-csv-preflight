@@ -59,6 +59,7 @@ function csvText(rows){return rows.map(r=>r.map(quote).join(",")).join("\r\n")}
 function check(rows){
  const headers=rows[0]||[],norm=headers.map(h=>h.trim());
  const issues=[],find=(...names)=>{for(const name of names){const i=norm.indexOf(name);if(i>=0)return i}return -1},handle=find("Handle","URL handle"),title=find("Title"),sku=find("Variant SKU");
+ const seenHeaders=new Map();norm.forEach((name,i)=>{const key=name.toLowerCase();if(key&&seenHeaders.has(key))issues.push({row:1,field:"Duplicate header",severity:"warning",message:`Header "${headers[i]}" duplicates column ${seenHeaders.get(key)} after trimming spaces and ignoring case.`});else if(key)seenHeaders.set(key,i+1)});
  if(handle<0)issues.push({row:1,field:"Handle",severity:"warning",message:"No Handle or URL handle column. A handle is needed for product updates and variant products."});
  if(title<0)issues.push({row:1,field:"Title",severity:"error",message:"Missing required Title column with exact Shopify header capitalization."});
  const seenS=new Map(),width=Math.max(headers.length,...rows.map(r=>r.length));
