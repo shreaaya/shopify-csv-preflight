@@ -39,9 +39,21 @@ def inspect_csv(path: Path) -> dict:
             "message": message,
         })
 
-    # Keep duplicate header columns intact, but use the first matching header
-    # for field-specific checks so no source data is silently discarded.
+    # Keep duplicate header columns intact, but flag them because they make
+    # column mapping ambiguous and can cause downstream tools to misread data.
     normalized = [header.strip().casefold() for header in headers]
+    seen_headers: dict[str, int] = {}
+    for column_number, header in enumerate(normalized, start=1):
+        if header and header in seen_headers:
+            add(
+                1,
+                "Duplicate header",
+                "warning",
+                f"Header {headers[column_number - 1]!r} duplicates column "
+                f"{seen_headers[header]} after trimming spaces and ignoring case.",
+            )
+        elif header:
+            seen_headers[header] = column_number
 
     def first_column(*names: str) -> int | None:
         for name in names:
@@ -78,6 +90,11 @@ def inspect_csv(path: Path) -> dict:
         if len(row) < width:
             row.extend([""] * (width - len(row)))
         padded_rows.append(row)
+
+        if handle_col is not None:
+            value = row[handle_col].strip() if handle_col < len(row) else ""
+            if not value:
+                add(line_number, "Handle", "error", "Handle is blank.")
 
         if title_col is not None:
             value = row[title_col].strip() if title_col < len(row) else ""
