@@ -43,20 +43,25 @@ def inspect_csv(path: Path) -> dict:
     # for field-specific checks so no source data is silently discarded.
     normalized = [header.strip().casefold() for header in headers]
 
-    def first_column(name: str) -> int | None:
-        try:
-            return normalized.index(name.casefold())
-        except ValueError:
-            return None
+    def first_column(*names: str) -> int | None:
+        for name in names:
+            if name in headers:
+                return headers.index(name)
+        return None
 
-    handle_col = first_column("Handle")
+    handle_col = first_column("Handle", "URL handle")
     title_col = first_column("Title")
     sku_col = first_column("Variant SKU")
 
     if handle_col is None:
-        add(1, "Handle", "error", "Missing required Handle column.")
+        add(
+            1,
+            "Handle",
+            "warning",
+            "No Handle or URL handle column. A handle is needed for product updates and variant products.",
+        )
     if title_col is None:
-        add(1, "Title", "error", "Missing required Title column.")
+        add(1, "Title", "error", "Missing required Title column with exact Shopify header capitalization.")
 
     seen_skus: dict[str, int] = {}
     padded_rows: list[list[str]] = []
