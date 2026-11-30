@@ -57,10 +57,10 @@ function parseCSV(text){
 function quote(v){const s=String(v??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function csvText(rows){return rows.map(r=>r.map(quote).join(",")).join("\r\n")}
 function check(rows){
- const headers=rows[0]||[],norm=headers.map((h,i)=>h.trim()),lower=norm.map(h=>h.toLowerCase());
- const issues=[],find=(name)=>lower.indexOf(name.toLowerCase()),handle=find("Handle"),title=find("Title"),sku=find("Variant SKU");
- if(handle<0)issues.push({row:1,field:"Handle",severity:"error",message:"Missing required Handle column."});
- if(title<0)issues.push({row:1,field:"Title",severity:"error",message:"Missing required Title column."});
+ const headers=rows[0]||[],norm=headers.map(h=>h.trim());
+ const issues=[],find=(...names)=>{for(const name of names){const i=norm.indexOf(name);if(i>=0)return i}return -1},handle=find("Handle","URL handle"),title=find("Title"),sku=find("Variant SKU");
+ if(handle<0)issues.push({row:1,field:"Handle",severity:"warning",message:"No Handle or URL handle column. A handle is needed for product updates and variant products."});
+ if(title<0)issues.push({row:1,field:"Title",severity:"error",message:"Missing required Title column with exact Shopify header capitalization."});
  const seenS=new Map(),width=Math.max(headers.length,...rows.map(r=>r.length));
  for(let i=1;i<rows.length;i++){const r=rows[i],line=i+1;
   if(r.length!==headers.length)issues.push({row:line,field:"Row width",severity:"warning",message:`Expected ${headers.length} fields but found ${r.length}.`});
