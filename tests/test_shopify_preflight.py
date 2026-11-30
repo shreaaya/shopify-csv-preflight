@@ -31,14 +31,14 @@ class InspectCsvTests(unittest.TestCase):
         self.assertIn("Handle", fields)
         self.assertIn("Title", fields)
 
-    def test_duplicate_handle_and_sku_are_reported(self):
+    def test_repeated_handles_are_allowed_but_duplicate_skus_are_reported(self):
         result = self.inspect_text(
-            "Handle,Title,Variant SKU\n"
-            "item-a,First,SKU-1\n"
-            "item-a,Second,SKU-1\n"
+            "Handle,Title,Variant SKU\\n"
+            "item-a,First,SKU-1\\n"
+            "item-a,Second,SKU-1\\n"
         )
         messages = " ".join(item["message"] for item in result["findings"])
-        self.assertIn("Duplicate handle", messages)
+        self.assertNotIn("Duplicate handle", messages)
         self.assertIn("Duplicate SKU", messages)
 
     def test_quoted_commas_are_parsed(self):
