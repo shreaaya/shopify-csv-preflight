@@ -17,7 +17,8 @@ No installation, account, Shopify login, API key, or server is required for the 
 
 | Check | What it reports |
 | --- | --- |
-| Key columns | Missing `Handle` or `Title` columns |\n| Header consistency | Duplicate column names after trimming spaces and ignoring case |
+| Key columns | Missing `Handle` or `Title` columns |
+| Header consistency | Duplicate column names after trimming spaces and ignoring case |
 | Required values | Blank handles and titles |
 | Variant identifiers | Repeated non-empty variant SKUs |
 | Row structure | Rows with a different number of fields from the header |
