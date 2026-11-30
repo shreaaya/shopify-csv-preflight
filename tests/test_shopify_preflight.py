@@ -35,6 +35,20 @@ class InspectCsvTests(unittest.TestCase):
         self.assertEqual(title_issue["severity"], "error")
         self.assertEqual(handle_issue["severity"], "warning")
 
+    def test_blank_handle_is_reported(self):
+        result = self.inspect_text("Handle,Title\n,Item A\n")
+        issue = next(x for x in result["findings"] if x["field"] == "Handle")
+        self.assertEqual(issue["row"], 2)
+        self.assertEqual(issue["severity"], "error")
+
+    def test_duplicate_headers_are_reported_case_insensitively(self):
+        result = self.inspect_text("Handle,Title,title \nitem-a,First,Second\n")
+        issues = [x for x in result["findings"] if x["field"] == "Duplicate header"]
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0]["row"], 1)
+        self.assertIn("column 2", issues[0]["message"])
+        self.assertEqual(result["headers"], ["Handle", "Title", "title "])
+
     def test_repeated_handles_are_allowed_but_duplicate_skus_are_reported(self):
         result = self.inspect_text(
             "Handle,Title,Variant SKU\n"
@@ -77,6 +91,7 @@ class InspectCsvTests(unittest.TestCase):
             "Handle,Title,Title\nitem-a,First,Second\n"
         )
         self.assertEqual(result["headers"], ["Handle", "Title", "Title"])
+        self.assertTrue(any(x["field"] == "Duplicate header" for x in result["findings"]))
 
 
 if __name__ == "__main__":
