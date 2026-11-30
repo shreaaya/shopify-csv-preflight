@@ -33,9 +33,9 @@ class InspectCsvTests(unittest.TestCase):
 
     def test_repeated_handles_are_allowed_but_duplicate_skus_are_reported(self):
         result = self.inspect_text(
-            "Handle,Title,Variant SKU\\n"
-            "item-a,First,SKU-1\\n"
-            "item-a,Second,SKU-1\\n"
+            "Handle,Title,Variant SKU\n"
+            "item-a,First,SKU-1\n"
+            "item-a,Second,SKU-1\n"
         )
         messages = " ".join(item["message"] for item in result["findings"])
         self.assertNotIn("Duplicate handle", messages)
