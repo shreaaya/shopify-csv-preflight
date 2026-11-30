@@ -6,6 +6,14 @@ A local-first prototype for reviewing Shopify-style product CSVs before import.
 
 Open [index.html](index.html) in a modern browser, then choose or drop a CSV file. The browser demo processes the file locally; it does not upload it to a server.
 
+## Try it and give feedback
+
+- [Open the browser demo source](index.html)
+- [Use the sample CSV](examples/sample_products.csv)
+- [Leave feedback or report a bug](https://github.com/shreaaya/shopify-csv-preflight/issues/1)
+
+Please test with synthetic or redacted data only. This prototype is not an official Shopify validator and does not guarantee that a CSV will import successfully.
+
 ## Python command-line tool
 
 Requires Python 3.10 or newer. No third-party packages are required.
