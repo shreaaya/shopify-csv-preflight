@@ -6,7 +6,6 @@ import argparse
 import csv
 import json
 import sys
-from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -59,7 +58,6 @@ def inspect_csv(path: Path) -> dict:
     if title_col is None:
         add(1, "Title", "error", "Missing required Title column.")
 
-    seen_handles: dict[str, int] = {}
     seen_skus: dict[str, int] = {}
     padded_rows: list[list[str]] = []
 
@@ -75,20 +73,6 @@ def inspect_csv(path: Path) -> dict:
         if len(row) < width:
             row.extend([""] * (width - len(row)))
         padded_rows.append(row)
-
-        if handle_col is not None:
-            value = row[handle_col].strip() if handle_col < len(row) else ""
-            if not value:
-                add(line_number, "Handle", "error", "Handle is blank.")
-            elif value in seen_handles:
-                add(
-                    line_number,
-                    "Handle",
-                    "warning",
-                    f"Duplicate handle also appears on row {seen_handles[value]}.",
-                )
-            else:
-                seen_handles[value] = line_number
 
         if title_col is not None:
             value = row[title_col].strip() if title_col < len(row) else ""
