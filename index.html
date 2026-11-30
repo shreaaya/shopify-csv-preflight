@@ -15,7 +15,7 @@ button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:var(--mint);
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f6f8f5;padding:16px;border-radius:12px}.stat strong{display:block;font-size:26px}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .pill{font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;background:var(--amber)}.error{background:var(--red)}.ok{background:var(--mint)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none}.note{font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.sample-link{display:inline-block;margin:12px 0 0 8px;color:var(--green);font-weight:700}.hidden{display:none}.note{font-size:13px}
 @media(max-width:600px){main{padding:28px 14px}.stats{grid-template-columns:1fr 1fr}.panel{padding:16px}}
 </style></head>
 <body><main>
@@ -25,7 +25,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <section class="panel">
  <div class="drop" id="drop">
   <h2>Choose a product CSV</h2><p>Drop a .csv file here, or select one from your device.</p>
-  <label class="file-label" for="file">Choose CSV</label><input id="file" type="file" accept=".csv,text/csv">
+  <label class="file-label" for="file">Choose CSV</label><input id="file" type="file" accept=".csv,text/csv"> <a class="sample-link" href="examples/sample_products.csv" download>Download sample CSV</a>
   <p class="note">No store login. No server upload. Use sample or non-sensitive data.</p>
  </div><p id="filename" aria-live="polite"></p>
 </section>
