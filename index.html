@@ -61,10 +61,10 @@ function check(rows){
  const issues=[],find=(name)=>lower.indexOf(name.toLowerCase()),handle=find("Handle"),title=find("Title"),sku=find("Variant SKU");
  if(handle<0)issues.push({row:1,field:"Handle",severity:"error",message:"Missing required Handle column."});
  if(title<0)issues.push({row:1,field:"Title",severity:"error",message:"Missing required Title column."});
- const seenH=new Map(),seenS=new Map(),width=Math.max(headers.length,...rows.map(r=>r.length));
+ const seenS=new Map(),width=Math.max(headers.length,...rows.map(r=>r.length));
  for(let i=1;i<rows.length;i++){const r=rows[i],line=i+1;
   if(r.length!==headers.length)issues.push({row:line,field:"Row width",severity:"warning",message:`Expected ${headers.length} fields but found ${r.length}.`});
-  if(handle>=0){const v=(r[handle]||"").trim();if(!v)issues.push({row:line,field:"Handle",severity:"error",message:"Handle is blank."});else if(seenH.has(v))issues.push({row:line,field:"Handle",severity:"warning",message:`Duplicate handle also appears on row ${seenH.get(v)}.`});else seenH.set(v,line)}
+  if(handle>=0&&!(r[handle]||"").trim())issues.push({row:line,field:"Handle",severity:"error",message:"Handle is blank."});
   if(title>=0&&!(r[title]||"").trim())issues.push({row:line,field:"Title",severity:"warning",message:"Title is blank."});
   if(sku>=0){const v=(r[sku]||"").trim();if(v&&seenS.has(v))issues.push({row:line,field:"Variant SKU",severity:"warning",message:`Duplicate SKU also appears on row ${seenS.get(v)}.`});else if(v)seenS.set(v,line)}
  }
