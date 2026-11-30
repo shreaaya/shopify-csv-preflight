@@ -30,6 +30,10 @@ class InspectCsvTests(unittest.TestCase):
         fields = {item["field"] for item in result["findings"]}
         self.assertIn("Handle", fields)
         self.assertIn("Title", fields)
+        title_issue = next(x for x in result["findings"] if x["field"] == "Title")
+        handle_issue = next(x for x in result["findings"] if x["field"] == "Handle")
+        self.assertEqual(title_issue["severity"], "error")
+        self.assertEqual(handle_issue["severity"], "warning")
 
     def test_repeated_handles_are_allowed_but_duplicate_skus_are_reported(self):
         result = self.inspect_text(
