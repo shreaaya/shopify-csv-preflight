@@ -1,4 +1,4 @@
-name: Python tests
+name: Test CSV preflight
 
 on:
   push:
@@ -11,8 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run unit tests
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Python CLI tests
         run: python -m unittest discover -s tests -v
+      - name: Run browser parser tests
+        run: node --test tests/test_browser_parser.js
