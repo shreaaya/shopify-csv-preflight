@@ -7,7 +7,7 @@
 ## Try it in under two minutes
 
 1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
+2. Open `app/index.html` in a modern browser.
 3. Choose `examples/sample_products.csv` to see the checker in action, or select a synthetic/redacted CSV of your own.
 4. Review the row-level findings. Optionally download a padded CSV copy or JSON findings report.
 
@@ -15,7 +15,7 @@ No installation, account, Shopify login, API key, or server is required for the 
 
 ## Publish the browser demo
 
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml` that deploys the root folder to GitHub Pages whenever `main` is updated.
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml` that deploys the public landing page and `/app/` checker to GitHub Pages whenever `main` is updated.
 
 To activate the public site once:
 1. Open **Settings → Pages** in this repository.
@@ -68,7 +68,7 @@ We are looking for **three Shopify merchants, ecommerce operators, or catalog-ma
 - [Open the tester and pilot discussion](../../issues/1)
 - [Read the pilot scope and safe-use boundaries](PILOT_SCOPE.md)
 
-The live demo address is available in the repository's **Settings → Pages** after a successful deployment.
+After deployment, the public landing page is at the GitHub Pages address, and the checker is available at that address followed by `/app/`.
 
 The current prototype is free to evaluate. If it proves useful in your workflow, you can express interest in a small paid pilot for agreed additional checks or workflow-specific improvements. **No paid work or payment is implied by trying the prototype; scope and price would be agreed in advance.** We are not claiming that the current prototype is a complete Shopify validator.
 
