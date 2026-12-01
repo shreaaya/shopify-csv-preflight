@@ -61,13 +61,15 @@ The command prints a summary. It returns exit code `1` when required-field error
 
 Always keep your original file and review any exported copy before using it.
 
-## Give feedback
+## Early-access testing and pilot interest
 
-If you work with ecommerce catalogues, feedback on false positives, missed issues, and the checks that would save you time is especially useful.
+We are looking for **three Shopify merchants, ecommerce operators, or catalog-management freelancers** to try the prototype and tell us whether its checks catch problems that matter in a real workflow.
 
-- [Open the early-tester feedback thread](https://github.com/shreaaya/shopify-csv-preflight/issues/1)
+- [Open the tester and pilot discussion](https://github.com/shreaaya/shopify-csv-preflight/issues/1)
+- [Try the live browser demo](https://shreaaya.github.io/shopify-csv-preflight/)
 - [Read the pilot scope and safe-use boundaries](PILOT_SCOPE.md)
-- [Read the market-validation notes](MARKET_VALIDATION.md)
+
+The current prototype is free to evaluate. If it proves useful in your workflow, you can express interest in a small paid pilot for agreed additional checks or workflow-specific improvements. **No paid work or payment is implied by trying the prototype; scope and price would be agreed in advance.** We are not claiming that the current prototype is a complete Shopify validator.
 
 Please use the included sample or synthetic/redacted data only. Do not post customer records, confidential supplier files, passwords, API keys, or payment details in a public issue.
 
@@ -83,4 +85,4 @@ This is a narrow early prototype, not a complete implementation of Shopify's CSV
 
 ## Project status
 
-The prototype and its current checks are experimental. The problem, repeat usage, and willingness to pay have not been validated. The next priority is learning which catalogue QA problems actually cost merchants or agencies time before expanding the feature set.
+The prototype and its current checks are experimental. Repeat usage and willingness to pay have not been validated. The next priority is to learn whether the current checks save operators time, then agree a narrow paid pilot only if a real workflow need is demonstrated.
