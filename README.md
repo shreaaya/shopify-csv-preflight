@@ -13,6 +13,18 @@
 
 No installation, account, Shopify login, API key, or server is required for the browser demo.
 
+## Publish the browser demo
+
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml` that deploys the root folder to GitHub Pages whenever `main` is updated.
+
+To activate the public site once:
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Wait for the **Deploy browser demo to GitHub Pages** workflow to finish.
+4. GitHub will show the public site URL in the Pages settings and in the deployment workflow.
+
+The expected project-site address is `https://shreaaya.github.io/shopify-csv-preflight/`; use it only after GitHub reports the deployment as successful.
+
 ## What it checks today
 
 | Check | What it reports |
