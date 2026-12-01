@@ -43,22 +43,35 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <script>
 const $=id=>document.getElementById(id);let parsed=null,issues=[];
 function parseCSV(text){
- text=text.replace(/^\uFEFF/,"");const rows=[];let row=[],cell="",quoted=false;
+ text=text.replace(/^\uFEFF/,"");const rows=[];let row=[],cell="",quoted=false,afterQuote=false;
+ const endRow=()=>{row.push(cell);rows.push(row);row=[];cell="";afterQuote=false};
  for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
-  if(quoted){if(c==='"'&&n==='"'){cell+='"';i++}else if(c==='"'){quoted=false}else cell+=c}
-  else if(c==='"'){quoted=true}else if(c===","){row.push(cell);cell=""}
-  else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}
-  else if(c!=="\r"){cell+=c}
+  if(quoted){
+   if(c==='"'&&n==='"'){cell+='"';i++}
+   else if(c==='"'){quoted=false;afterQuote=true}
+   else cell+=c;
+  }else if(afterQuote){
+   if(c===","){row.push(cell);cell="";afterQuote=false}
+   else if(c==="\n")endRow();
+   else if(c==="\r"){if(n==="\n")i++;endRow()}
+   else throw new Error("Unexpected character after a closing quote. Check the CSV quoting around this field.");
+  }else if(c==='"'){
+   if(cell.length!==0)throw new Error("Unexpected quote inside an unquoted field. Check the CSV formatting.");
+   quoted=true;
+  }else if(c===","){row.push(cell);cell=""}
+  else if(c==="\n")endRow();
+  else if(c==="\r"){if(n==="\n")i++;endRow()}
+  else cell+=c;
  }
- row.push(cell);if(row.length>1||row[0]!=="")rows.push(row);
  if(quoted)throw new Error("The CSV appears to contain an unclosed quoted field.");
+ if(row.length>0||cell!==""||afterQuote){row.push(cell);rows.push(row)}
  return rows;
 }
 function quote(v){const s=String(v??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function csvText(rows){return rows.map(r=>r.map(quote).join(",")).join("\r\n")}
 function check(rows){
  const headers=rows[0]||[],norm=headers.map(h=>h.trim());
- const issues=[],find=(...names)=>{for(const name of names){const i=norm.indexOf(name);if(i>=0)return i}return -1},handle=find("Handle","URL handle"),title=find("Title"),sku=find("Variant SKU");
+ const issues=[],find=(...names)=>{for(const name of names){const i=headers.indexOf(name);if(i>=0)return i}return -1},handle=find("Handle","URL handle"),title=find("Title"),sku=find("Variant SKU");
  const seenHeaders=new Map();norm.forEach((name,i)=>{const key=name.toLowerCase();if(key&&seenHeaders.has(key))issues.push({row:1,field:"Duplicate header",severity:"warning",message:`Header "${headers[i]}" duplicates column ${seenHeaders.get(key)} after trimming spaces and ignoring case.`});else if(key)seenHeaders.set(key,i+1)});
  if(handle<0)issues.push({row:1,field:"Handle",severity:"warning",message:"No Handle or URL handle column. A handle is needed for product updates and variant products."});
  if(title<0)issues.push({row:1,field:"Title",severity:"error",message:"Missing required Title column with exact Shopify header capitalization."});
