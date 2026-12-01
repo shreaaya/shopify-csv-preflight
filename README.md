@@ -23,7 +23,7 @@ To activate the public site once:
 3. Wait for the **Deploy browser demo to GitHub Pages** workflow to finish.
 4. GitHub will show the public site URL in the Pages settings and in the deployment workflow.
 
-The expected project-site address is `https://shreaaya.github.io/shopify-csv-preflight/`; use it only after GitHub reports the deployment as successful.
+After deployment succeeds, GitHub will display the public project-site address in the Pages settings.
 
 ## What it checks today
 
@@ -65,9 +65,10 @@ Always keep your original file and review any exported copy before using it.
 
 We are looking for **three Shopify merchants, ecommerce operators, or catalog-management freelancers** to try the prototype and tell us whether its checks catch problems that matter in a real workflow.
 
-- [Open the tester and pilot discussion](https://github.com/shreaaya/shopify-csv-preflight/issues/1)
-- [Try the live browser demo](https://shreaaya.github.io/shopify-csv-preflight/)
+- [Open the tester and pilot discussion](../../issues/1)
 - [Read the pilot scope and safe-use boundaries](PILOT_SCOPE.md)
+
+The live demo address is available in the repository's **Settings → Pages** after a successful deployment.
 
 The current prototype is free to evaluate. If it proves useful in your workflow, you can express interest in a small paid pilot for agreed additional checks or workflow-specific improvements. **No paid work or payment is implied by trying the prototype; scope and price would be agreed in advance.** We are not claiming that the current prototype is a complete Shopify validator.
 
