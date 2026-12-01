@@ -2,102 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shopify CSV Preflight</title>
+<meta name="description" content="Catch common Shopify product CSV issues before import. A local-first preflight checker for ecommerce teams.">
+<title>Shopify CSV Preflight | Catch CSV issues before import</title>
 <style>
-:root{color-scheme:light;--ink:#17251f;--muted:#68766f;--line:#dce4de;--paper:#f6f8f5;--green:#235b43;--mint:#e7f1e9;--amber:#fff2d9;--red:#fae8e6}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:980px;margin:0 auto;padding:42px 22px 72px}.eyebrow{font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.14em;color:var(--green)}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.02;letter-spacing:-.045em;margin:12px 0}p{color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 8px 30px #193a2410}
-.drop{border:2px dashed #b8c9bc;border-radius:14px;padding:32px;text-align:center;background:#fbfdfb}
-button,.file-label{border:0;border-radius:999px;padding:11px 17px;background:var(--green);color:white;font-weight:700;cursor:pointer;display:inline-block}
-button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:var(--mint);color:var(--green)}input[type=file]{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f6f8f5;padding:16px;border-radius:12px}.stat strong{display:block;font-size:26px}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.pill{font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;background:var(--amber)}.error{background:var(--red)}.ok{background:var(--mint)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.sample-link{display:inline-block;margin:12px 0 0 8px;color:var(--green);font-weight:700}.hidden{display:none}.note{font-size:13px}
-@media(max-width:600px){main{padding:28px 14px}.stats{grid-template-columns:1fr 1fr}.panel{padding:16px}}
-</style></head>
-<body><main>
-<div class="eyebrow">LOCAL-FIRST CSV CHECKER · PROTOTYPE</div>
-<h1>Shopify CSV<br>Preflight.</h1>
-<p>Catch common catalogue data issues before you attempt an import. Your file stays in this browser tab.</p>
-<section class="panel">
- <div class="drop" id="drop">
-  <h2>Choose a product CSV</h2><p>Drop a .csv file here, or select one from your device.</p>
-  <label class="file-label" for="file">Choose CSV</label><input id="file" type="file" accept=".csv,text/csv"> <a class="sample-link" href="examples/sample_products.csv" download>Download sample CSV</a>
-  <p class="note">No store login. No server upload. Use sample or non-sensitive data.</p>
- </div><p id="filename" aria-live="polite"></p>
+:root{color-scheme:light;--ink:#17251f;--muted:#63736a;--line:#dce5de;--paper:#f7f9f6;--green:#205b40;--green2:#17442f;--mint:#eaf2ec;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.03em}.mark{width:34px;height:34px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:650}.navlinks a:hover{color:var(--green)}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;padding:12px 19px;font-weight:750;background:var(--green);color:white;border:1px solid var(--green);transition:.18s}.btn:hover{background:var(--green2);transform:translateY(-1px)}.btn.light{background:white;color:var(--green);border-color:var(--line)}.hero{padding:88px 0 76px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:800}.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-.06em;margin:17px 0 20px;max-width:680px}.hero p{font-size:18px;color:var(--muted);max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 17px}.micro{font-size:13px;color:var(--muted)}.preview{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 70px #173b2615;transform:rotate(1deg)}.previewtop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;font-size:13px;font-weight:750}.tag{font-size:11px;background:var(--mint);color:var(--green);border-radius:99px;padding:5px 9px}.preview h3{margin:18px 0 5px;font-size:19px}.preview p{font-size:13px;margin:0 0 16px}.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:var(--paper);padding:13px;border-radius:12px}.metric b{display:block;font-size:24px;letter-spacing:-.04em}.metric span{font-size:11px;color:var(--muted)}.issue{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.dot{width:8px;height:8px;background:#d89a36;border-radius:50%;margin-top:7px;flex:none}.dot.red{background:#c85b51}.issue strong{display:block}.section{padding:76px 0}.section.white{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.sectionhead{max-width:650px;margin-bottom:34px}.section h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.045em;margin:10px 0}.sectionhead p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature,.price{background:white;border:1px solid var(--line);border-radius:17px;padding:23px}.feature .symbol{font-size:22px}.feature h3{margin:12px 0 6px}.feature p,.price p{font-size:14px;color:var(--muted);margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.num{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--green);font-weight:800;flex:none}.steps strong{display:block}.steps span{font-size:14px;color:var(--muted)}.pricegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px}.price.featured{border-color:#8bad98;box-shadow:0 12px 40px #173b2610}.price h3{font-size:20px;margin:12px 0 4px}.price .status{display:inline-block;background:var(--mint);color:var(--green);padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800}.price ul{padding-left:18px;color:var(--muted);font-size:14px}.callout{background:var(--green2);color:white;border-radius:22px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.callout p{color:#d4e2d8;max-width:560px}.callout .btn{background:white;color:var(--green);border-color:white;white-space:nowrap}.footer{padding:35px 0;color:var(--muted);font-size:13px}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{margin-left:16px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0}.preview{transform:none}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}.section{padding:55px 0}.callout{display:block;padding:30px}.callout .btn{margin-top:12px}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.pricegrid{grid-template-columns:1fr}.metricrow{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:45px}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="#"><span class="mark">✓</span><span>Shopify CSV Preflight</span></a><nav class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Plans</a><a class="btn" href="./app/">Try the checker ↗</a></nav></header>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">A calmer pre-import workflow</div><h1>Catch CSV issues before they become import problems.</h1><p>Review common product-catalogue data issues before you attempt a Shopify import. Start with a file, get clear findings, and keep control of your data.</p><div class="actions"><a class="btn" href="./app/">Try the free checker <span aria-hidden="true">&nbsp;→</span></a><a class="btn light" href="#how">See how it works</a></div><div class="micro">No Shopify login · No store connection · Files stay in your browser</div></div>
+<div class="preview" aria-label="Illustrative preview of a CSV findings report"><div class="previewtop"><span>Preflight report</span><span class="tag">Illustrative preview</span></div><h3>Catalogue review</h3><p>Example findings from a sample CSV</p><div class="metricrow"><div class="metric"><b>128</b><span>Rows checked</span></div><div class="metric"><b>3</b><span>Findings</span></div><div class="metric"><b>2</b><span>Warnings</span></div></div><div class="issue"><i class="dot red"></i><div><strong>Blank product handle</strong><span>Row 18 · Handle</span></div></div><div class="issue"><i class="dot"></i><div><strong>Repeated variant SKU</strong><span>Rows 42 and 67 · Variant SKU</span></div></div><div class="issue"><i class="dot"></i><div><strong>Inconsistent row width</strong><span>Row 93 · Row structure</span></div></div></div>
 </section>
-<section id="results" class="hidden">
- <div class="stats">
-  <div class="stat"><span class="eyebrow">ROWS</span><strong id="rows">0</strong></div>
-  <div class="stat"><span class="eyebrow">ISSUES</span><strong id="issues">0</strong></div>
-  <div class="stat"><span class="eyebrow">STATUS</span><strong id="status">—</strong></div>
- </div>
- <section class="panel"><h2>Findings</h2><div id="findings"></div>
- <div class="actions"><button id="csv" disabled>Download padded CSV copy</button><button id="json" class="secondary" disabled>Download JSON report</button></div></section>
-</section>
-<section class="panel"><h2>What it checks</h2><p>Required Handle/Title columns, blank handles/titles, duplicate variant SKUs, and inconsistent row widths. This is an early prototype, not an official Shopify validator or an import guarantee.</p></section>
+<section class="section white" id="features"><div class="wrap"><div class="sectionhead"><div class="eyebrow">What it checks</div><h2>A useful second set of eyes for your product CSV.</h2><p>The prototype focuses on a small set of common structural issues. It is deliberately transparent about what it does and does not validate.</p></div><div class="grid">
+<article class="feature"><div class="symbol">⌕</div><h3>Header checks</h3><p>Find missing key columns and duplicate header names that can make data mapping confusing.</p></article>
+<article class="feature"><div class="symbol">▤</div><h3>Row-level findings</h3><p>Spot blank handles or titles, repeated non-empty SKUs, and rows with inconsistent field counts.</p></article>
+<article class="feature"><div class="symbol">↧</div><h3>Useful exports</h3><p>Download a padded CSV copy and a JSON report so you can review findings outside the browser.</p></article>
+</div></div></section>
+<section class="section" id="how"><div class="wrap split"><div><div class="eyebrow">Simple by design</div><h2>From file to findings in a few steps.</h2><p style="color:var(--muted)">No store connection or complicated setup. Use a sample or a non-sensitive CSV to explore the prototype.</p><a class="btn" href="./app/">Open the checker →</a></div><ol class="steps"><li><b class="num">1</b><div><strong>Select a CSV</strong><span>Choose a product CSV from your device or use the sample file.</span></div></li><li><b class="num">2</b><div><strong>Review findings</strong><span>See which rows and fields triggered the current checks.</span></div></li><li><b class="num">3</b><div><strong>Export and review</strong><span>Download a report or padded copy. Always keep your original file.</span></div></li></ol></div></section>
+<section class="section white" id="pricing"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Plans</div><h2>Start free. Paid features come after validation.</h2><p>We are testing whether this workflow solves a real problem before charging for it. No surprise checkout or pretend subscription buttons.</p></div><div class="pricegrid"><article class="price"><span class="status">Available now</span><h3>Free prototype</h3><p>Explore the current checker with sample or non-sensitive files.</p><ul><li>Current CSV checks</li><li>Row-level findings</li><li>CSV and JSON exports</li><li>No account required</li></ul><a class="btn" href="./app/">Try it free →</a></article><article class="price featured"><span class="status">Planned · Not for sale</span><h3>Pro</h3><p>Potential paid features, subject to customer feedback and technical validation.</p><ul><li>More advanced validation rules</li><li>Batch processing</li><li>Saved reports and workflows</li><li>Usage and team features</li></ul><span class="micro">Pricing and availability have not been set.</span></article></div></div></section>
+<section class="wrap" style="padding:45px 0 70px"><div class="callout"><div><div class="eyebrow" style="color:#c5e0ce">Help shape the next version</div><h2 style="margin:9px 0">Tell us what your import workflow is missing.</h2><p>We are looking for a small number of merchants and ecommerce operators to test the prototype and share practical feedback.</p></div><a class="btn" href="https://github.com/shreaaya/shopify-csv-preflight/issues/1">Share feedback ↗</a></div></section>
 </main>
-<script>
-const $=id=>document.getElementById(id);let parsed=null,issues=[];
-function parseCSV(text){
- text=text.replace(/^\uFEFF/,"");const rows=[];let row=[],cell="",quoted=false,afterQuote=false;
- const endRow=()=>{row.push(cell);rows.push(row);row=[];cell="";afterQuote=false};
- for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
-  if(quoted){
-   if(c==='"'&&n==='"'){cell+='"';i++}
-   else if(c==='"'){quoted=false;afterQuote=true}
-   else cell+=c;
-  }else if(afterQuote){
-   if(c===","){row.push(cell);cell="";afterQuote=false}
-   else if(c==="\n")endRow();
-   else if(c==="\r"){if(n==="\n")i++;endRow()}
-   else throw new Error("Unexpected character after a closing quote. Check the CSV quoting around this field.");
-  }else if(c==='"'){
-   if(cell.length!==0)throw new Error("Unexpected quote inside an unquoted field. Check the CSV formatting.");
-   quoted=true;
-  }else if(c===","){row.push(cell);cell=""}
-  else if(c==="\n")endRow();
-  else if(c==="\r"){if(n==="\n")i++;endRow()}
-  else cell+=c;
- }
- if(quoted)throw new Error("The CSV appears to contain an unclosed quoted field.");
- if(row.length>0||cell!==""||afterQuote){row.push(cell);rows.push(row)}
- return rows;
-}
-function quote(v){const s=String(v??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function csvText(rows){return rows.map(r=>r.map(quote).join(",")).join("\r\n")}
-function check(rows){
- const headers=rows[0]||[],norm=headers.map(h=>h.trim());
- const issues=[],find=(...names)=>{for(const name of names){const i=headers.indexOf(name);if(i>=0)return i}return -1},handle=find("Handle","URL handle"),title=find("Title"),sku=find("Variant SKU");
- const seenHeaders=new Map();norm.forEach((name,i)=>{const key=name.toLowerCase();if(key&&seenHeaders.has(key))issues.push({row:1,field:"Duplicate header",severity:"warning",message:`Header "${headers[i]}" duplicates column ${seenHeaders.get(key)} after trimming spaces and ignoring case.`});else if(key)seenHeaders.set(key,i+1)});
- if(handle<0)issues.push({row:1,field:"Handle",severity:"warning",message:"No Handle or URL handle column. A handle is needed for product updates and variant products."});
- if(title<0)issues.push({row:1,field:"Title",severity:"error",message:"Missing required Title column with exact Shopify header capitalization."});
- const seenS=new Map(),width=Math.max(headers.length,...rows.map(r=>r.length));
- for(let i=1;i<rows.length;i++){const r=rows[i],line=i+1;
-  if(r.length!==headers.length)issues.push({row:line,field:"Row width",severity:"warning",message:`Expected ${headers.length} fields but found ${r.length}.`});
-  if(handle>=0&&!(r[handle]||"").trim())issues.push({row:line,field:"Handle",severity:"error",message:"Handle is blank."});
-  if(title>=0&&!(r[title]||"").trim())issues.push({row:line,field:"Title",severity:"warning",message:"Title is blank."});
-  if(sku>=0){const v=(r[sku]||"").trim();if(v&&seenS.has(v))issues.push({row:line,field:"Variant SKU",severity:"warning",message:`Duplicate SKU also appears on row ${seenS.get(v)}.`});else if(v)seenS.set(v,line)}
- }
- const outHeaders=[...headers];for(let j=headers.length;j<width;j++)outHeaders.push("Extra Column "+(j-headers.length+1));
- const out=[outHeaders,...rows.slice(1).map(r=>{const x=[...r];while(x.length<width)x.push("");return x})];
- return {issues,out,headers};
-}
-function show(file,text){try{const rows=parseCSV(text);if(!rows.length)throw new Error("The file is empty.");parsed=check(rows);issues=parsed.issues;
- $("filename").textContent=file.name+" · "+rows.length+" lines";$("results").classList.remove("hidden");$("rows").textContent=Math.max(0,rows.length-1);$("issues").textContent=issues.length;$("status").textContent=issues.some(x=>x.severity==="error")?"Review":"Check";
- const target=$("findings");target.innerHTML="";
- if(!issues.length){target.innerHTML='<p><span class="pill ok">No issues found</span> No issues were detected by the current checks.</p>'}
- else{const t=document.createElement("table");t.innerHTML="<thead><tr><th>Row</th><th>Field</th><th>Level</th><th>Finding</th></tr></thead>";const b=document.createElement("tbody");
- issues.forEach(x=>{const tr=document.createElement("tr");[x.row,x.field,x.severity,x.message].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===2){const s=document.createElement("span");s.className="pill "+(v==="error"?"error":"");s.textContent=v;td.textContent="";td.append(s)}tr.append(td)});b.append(tr)});t.append(b);target.append(t)}
- $("csv").disabled=false;$("json").disabled=false;
- }catch(e){$("filename").textContent="Could not read CSV: "+e.message;$("results").classList.add("hidden")}}
-$("file").addEventListener("change",e=>{const f=e.target.files[0];if(f)f.text().then(t=>show(f,t))});
-const drop=$("drop");["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.background="#edf5ee"}));["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.background=""}));
-drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(t=>show(f,t))});
-function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-$("csv").onclick=()=>download("shopify-preflight-padded.csv",csvText(parsed.out),"text/csv;charset=utf-8");
-$("json").onclick=()=>download("shopify-preflight-report.json",JSON.stringify({generatedAt:new Date().toISOString(),prototype:"Shopify CSV Preflight",issueCount:issues.length,issues},null,2),"application/json");
-</script></body></html>
+<footer class="wrap footer"><div class="footerrow"><span>© 2026 Shopify CSV Preflight · Experimental prototype</span><span><a href="./app/">Checker</a><a href="https://github.com/shreaaya/shopify-csv-preflight">GitHub</a><a href="https://github.com/shreaaya/shopify-csv-preflight/blob/main/PILOT_SCOPE.md">Pilot scope</a></span></div><p>Not affiliated with or endorsed by Shopify. Not an official Shopify validator. A clean report does not guarantee import acceptance. Do not use with confidential or sensitive data.</p></footer>
+</body></html>
