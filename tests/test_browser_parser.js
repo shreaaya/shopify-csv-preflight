@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 
-const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8");
 const match = html.match(/function parseCSV\(text\)\{[\s\S]*?\n\}/);
 assert.ok(match, "parseCSV function must exist in index.html");
 const parseCSV = new Function(`${match[0]}; return parseCSV;`)();
